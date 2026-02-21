@@ -1,0 +1,22 @@
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./app:/app/app  # Hot reload during development
+    environment:
+      - DB_PATH=/app/data/events.db
+      - LOG_LEVEL=INFO
+      - MAX_BATCH_SIZE=1000
+      - INGEST_RATE_LIMIT_PER_MIN=10000
+      - ANALYTICS_RATE_LIMIT_PER_MIN=100
+      - CACHE_TTL_SECONDS=10
+      - RATE_LIMIT_ENABLED=true
+      - API_KEYS=dev-key-12345:ingest,analytics
+    restart: unless-stopped
+
+volumes:
+  data:
